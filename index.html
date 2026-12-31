@@ -103,7 +103,8 @@ const sections=[
 ['universe','☾ ✦','The Hidden Universe','A little world within me.','My Cycle • My Moods • My Feelings','c7'],
 ['crochet','🧶','Crochet Corner','Turning little loops into lovely things.','Ideas • Projects • Creativity','c8'],
 ['dua','🤍','দোয়া ও হাদিস শিক্ষা','Learning, reflecting, remembering.','Dua • Hadith • Knowledge','c9'],
-['ledger','🧾','Little Ledger','Mindful spending, meaningful saving.','Income • Expenses • Savings','c10']
+['ledger','🧾','Little Ledger','Mindful spending, meaningful saving.','Income • Expenses • Savings','c10'],
+['reading','📚','The Reading Nook','A little corner for books.','Wishlist • Reading • Memories','c11']
 ];
 
 const tasks={
@@ -221,6 +222,7 @@ else if(id==='journal')renderJournal();
 else if(id==='boost')renderBoost();
 else if(id==='crochet'||id==='dua')renderNotes();
 else if(id==='ledger')renderLedger();
+else if(id==='reading')renderReading();
 }
 
 function changeMonth(v){
@@ -587,6 +589,119 @@ renderNotes();
 }
 }
 
+function renderReading(){
+  if(!Array.isArray(extra.books)) extra.books=[];
+
+  const groups=[
+    ['finished','My Reading Shelf','Books you have completed.'],
+    ['current','Currently Reading','Books you are reading now.'],
+    ['wishlist','My Wishlist','Books you want to read.']
+  ];
+
+  const count=extra.books.filter(b=>b.status==='finished').length;
+
+  shell('The Reading Nook','A little corner for books. 📚',`
+    <div class="summary">
+      <div class="stat">
+        <small>Books Completed</small>
+        <b>${count}</b>
+      </div>
+    </div>
+
+    ${groups.map(g=>`
+      <h3 style="color:var(--green);margin-top:20px">${g[1]}</h3>
+      <p class="hint">${g[2]}</p>
+      ${extra.books.filter(b=>b.status===g[0]).map(b=>`
+        <div class="entry">
+          <strong>${esc(b.title)}</strong><br>
+          <small>${esc(b.author||'')}</small>
+          ${b.date?`<small> · Finished: ${esc(b.date)}</small>`:''}
+          ${b.note?`<p>${esc(b.note)}</p>`:''}
+          <div class="actions">
+            <button class="back" onclick="editBook('${b.id}')">Edit</button>
+            <button class="back danger" onclick="deleteBook('${b.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('')||'<p class="hint">No books added yet.</p>'}
+      <button class="btn" onclick="newBook('${g[0]}')">＋ Add Book</button>
+    `).join('')}
+    <div id="bookForm"></div>
+  `);
+}
+
+function newBook(status){
+  editId=null;
+  document.getElementById('bookForm').innerHTML=`
+    <div class="noteform">
+      <label class="field">Book Title
+        <input id="btitle" placeholder="Enter book name">
+      </label>
+      <label class="field">Author
+        <input id="bauthor" placeholder="Author name">
+      </label>
+      <label class="field">Reading Status
+        <select id="bstatus">
+          <option value="finished" ${status==='finished'?'selected':''}>Completed</option>
+          <option value="current" ${status==='current'?'selected':''}>Currently Reading</option>
+          <option value="wishlist" ${status==='wishlist'?'selected':''}>Wishlist</option>
+        </select>
+      </label>
+      <label class="field">Date Finished (optional)
+        <input id="bdate" type="date">
+      </label>
+      <label class="field">My Note (optional)
+        <textarea id="bnote" placeholder="A thought or reason to read this book..."></textarea>
+      </label>
+      <button class="btn" onclick="saveBook()">Save Book</button>
+    </div>`;
+}
+
+function editBook(id){
+  const b=extra.books.find(x=>x.id===id);
+  if(!b)return;
+  newBook(b.status);
+  editId=id;
+  document.getElementById('btitle').value=b.title;
+  document.getElementById('bauthor').value=b.author||'';
+  document.getElementById('bstatus').value=b.status;
+  document.getElementById('bdate').value=b.date||'';
+  document.getElementById('bnote').value=b.note||'';
+}
+
+function saveBook(){
+  const title=document.getElementById('btitle').value.trim();
+  if(!title){
+    alert('Please enter the book title.');
+    return;
+  }
+
+  const book={
+    id:editId||String(Date.now()),
+    title,
+    author:document.getElementById('bauthor').value.trim(),
+    status:document.getElementById('bstatus').value,
+    date:document.getElementById('bdate').value,
+    note:document.getElementById('bnote').value.trim()
+  };
+
+  if(editId){
+    const i=extra.books.findIndex(x=>x.id===editId);
+    if(i!==-1)extra.books[i]=book;
+  }else{
+    extra.books.push(book);
+  }
+
+  save();
+  renderReading();
+}
+
+function deleteBook(id){
+  if(confirm('Delete this book?')){
+    extra.books=extra.books.filter(b=>b.id!==id);
+    save();
+    renderReading();
+  }
+}
 function money(n){
 return '৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
 }
