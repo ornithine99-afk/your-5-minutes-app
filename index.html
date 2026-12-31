@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 5 Minutes</title>
+<style>
+:root{--green:#254d3d;--deep:#18382d;--cream:#f7f4eb;--paper:#fffefa;--ink:#26352e;--muted:#78847c;--line:#e7e5dc;--red:#b94e50;--purple:#78619a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--green);color:white;padding:24px 18px 22px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-family:Georgia,serif;font-size:27px;font-weight:normal}
+header p{margin:7px 0 0;color:#d8e5dc;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 40px}
+.intro{font-family:Georgia,serif;color:var(--green);font-size:18px;margin:8px 2px 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px 13px;min-height:145px;text-align:left;cursor:pointer;box-shadow:0 3px 12px #26352e08}
+.card .ico{font-size:23px}
+.card h3{font-size:15px;margin:9px 0 5px;color:var(--green)}
+.card p{font-size:11px;color:var(--muted);margin:0 0 8px;line-height:1.4}
+.card small{font-size:9px;color:#9a9588;letter-spacing:.2px}
+.c1{border-top:4px solid #7d9b83}
+.c2{border-top:4px solid #c4a46b}
+.c3{border-top:4px solid #7eaa9c}
+.c4{border-top:4px solid #d6a69b}
+.c5{border-top:4px solid #9b9bb9}
+.c6{border-top:4px solid #d2b56e}
+.c7{border-top:4px solid #78619a;background:#f3eff8}
+.c8{border-top:4px solid #c18a68}
+.c9{border-top:4px solid #86a18b}
+.c10{border-top:4px solid #b69a65}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:12px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back,.btn{border:0;border-radius:10px;padding:9px 13px;background:var(--green);color:white;cursor:pointer;font-size:13px}
+.back{background:#e9eee9;color:var(--green)}
+h2{font-family:Georgia,serif;font-weight:normal;color:var(--green);margin:12px 0 4px;font-size:23px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 14px}
+.monthrow{display:flex;align-items:center;gap:9px;margin:12px 0;flex-wrap:wrap}
+select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px;background:white;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:100px;resize:vertical}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:450px}
+th,td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:center}
+th{color:var(--muted);font-weight:600;background:#faf9f4}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--paper)}
+.cell{width:31px;height:30px;border:1px solid #deded6;border-radius:7px;background:white;color:#777;cursor:pointer;font-size:15px}
+.done{background:#dcebdd;color:#287342;border-color:#c6ddca}
+.miss{background:#f6dddd;color:#b33e43;border-color:#edcaca}
+.fast{background:#e8def5;color:#6d4c91;border-color:#d7c8ea}
+.hint{font-size:11px;color:var(--muted);margin:10px 0}
+.field{display:grid;gap:6px;margin:10px 0;font-size:12px;color:var(--muted)}
+.field input,.field textarea,.field select{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.secondary{background:#e9eee9;color:var(--green)}
+.danger{background:#f6e5e3;color:#a33d3d}
+.entry{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:#fff}
+.entry strong{color:var(--green);font-size:13px}
+.entry p{white-space:pre-wrap;font-size:13px;line-height:1.5;margin:7px 0}
+.entry small{color:var(--muted)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#f1f3ed;border-radius:12px;padding:11px 8px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:10px}
+.stat b{display:block;margin-top:5px;color:var(--green);font-size:15px}
+.moods{display:flex;gap:6px;flex-wrap:wrap}
+.mood{border:1px solid var(--line);background:white;border-radius:20px;padding:7px 9px;font-size:12px;cursor:pointer}
+.mood.selected{background:#eee7f6;border-color:#b8a5ce}
+.noteform{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.foot{text-align:center;color:#9a9a8e;font-size:10px;margin:22px 0 0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<h1>Your 5 Minutes</h1>
+<p>A little time for yourself.</p>
+</header>
+<div class="wrap">
+<div id="app"></div>
+<div class="foot">Small steps, gentle progress. ✦</div>
+</div>
+
+<script>
+'use strict';
+
+const YEAR=2027;
+const DATA='your5minutes';
+const JOURNAL='your5minutes_journal';
+const EXTRA='your5minutes_extra';
+const WINS='your5minutes_wins';
+const LOW='your5minutes_low';
+const DREAM='your5minutes_dream';
+
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+const sections=[
+['english','📖','English Learning','Little steps towards fluency.','A word • A phrase • A new voice','c1'],
+['prayer','☾','Prayer & Fasting','Closer to Allah, every day.','Faith • Prayer • Gratitude','c2'],
+['exercise','🌿','Physical Exercise','Move gently, feel the difference.','Movement • Strength • Balance','c3'],
+['selfcare','🪞','Self Care','A little care, just for me.','Care • Comfort • Routine','c4'],
+['journal','✍️','Daily Journal','Pages filled with pieces of life.','Thoughts • Moments • Memories','c5'],
+['boost','☀️','Little Boost','Small reminders, brighter days.','Hope • Courage • Small Wins','c6'],
+['universe','☾ ✦','The Hidden Universe','A little world within me.','My Cycle • My Moods • My Feelings','c7'],
+['crochet','🧶','Crochet Corner','Turning little loops into lovely things.','Ideas • Projects • Creativity','c8'],
+['dua','🤍','দোয়া ও হাদিস শিক্ষা','Learning, reflecting, remembering.','Dua • Hadith • Knowledge','c9'],
+['ledger','🧾','Little Ledger','Mindful spending, meaningful saving.','Income • Expenses • Savings','c10']
+];
+
+const tasks={
+english:['Grammar','Vocabulary','Phrases & Idioms','Speaking Practice','Writing Practice'],
+exercise:['Warm-up','Walking','Squats','Wall Push-ups','Glute Bridge','Calf Raises','Marching in Place','Stretching & Cool Down'],
+selfcare:['Morning Brush','Morning Face Wash','Face Yoga','Night Brush','Night Face Wash']
+};
+
+const prayers=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+
+const moodList=[
+['Happy','😊'],
+['Calm','🌿'],
+['Sad','🌧️'],
+['Angry / Irritated','😠'],
+['Confused','🌫️'],
+['Tired','😴'],
+['Overwhelmed','🥺']
+];
+
+let store=read(DATA,{});
+let journal=read(JOURNAL,[]);
+let extra=read(EXTRA,{notes:[],ledger:[]});
+let wins=read(WINS,[]);
+let low=localStorage.getItem(LOW)||'';
+let dream=localStorage.getItem(DREAM)||'';
+
+if(!extra||typeof extra!=='object')extra={notes:[],ledger:[]};
+if(!Array.isArray(extra.notes))extra.notes=[];
+if(!Array.isArray(extra.ledger))extra.ledger=[];
+
+let currentSection='';
+let currentMonth=0;
+let editId=null;
+let editJournal=null;
+let selectedMoods=[];
+
+function read(k,f){
+try{
+const x=localStorage.getItem(k);
+return x?JSON.parse(x):f;
+}catch(e){return f}
+}
+
+function save(){
+localStorage.setItem(DATA,JSON.stringify(store));
+localStorage.setItem(JOURNAL,JSON.stringify(journal));
+localStorage.setItem(EXTRA,JSON.stringify(extra));
+localStorage.setItem(WINS,JSON.stringify(wins));
+localStorage.setItem(LOW,low);
+localStorage.setItem(DREAM,dream);
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function key(s,m,d,t){
+return [s,YEAR,m+1,d,t].join('-');
+}
+
+function days(m){
+return new Date(YEAR,m+1,0).getDate();
+}
+
+function monthSelect(){
+return `<select aria-label="Choose month" onchange="changeMonth(this.value)">
+${months.map((x,i)=>`<option value="${i}" ${i===currentMonth?'selected':''}>${x} ${YEAR}</option>`).join('')}
+</select>`;
+}
+
+function home(){
+currentSection='';
+document.getElementById('app').innerHTML=`
+<div class="intro">Make a little space for yourself.</div>
+<div class="grid">
+${sections.map(s=>`
+<button class="card ${s[5]}" onclick="openSection('${s[0]}')">
+<div class="ico">${s[1]}</div>
+<h3>${s[2]}</h3>
+<p>${s[3]}</p>
+<small>${s[4]}</small>
+</button>`).join('')}
+</div>`;
+}
+
+function shell(title,subtitle,content){
+document.getElementById('app').innerHTML=`
+<div class="topline">
+<button class="back" onclick="home()">← Home</button>
+<span style="font-size:12px;color:#8b938b">YOUR 5 MINUTES</span>
+</div>
+<section class="panel">
+<h2>${title}</h2>
+<p class="sub">${subtitle||''}</p>
+${content}
+</section>`;
+}
+
+function openSection(id){
+currentSection=id;
+currentMonth=0;
+editId=null;
+
+if(id==='english'||id==='exercise'||id==='selfcare')renderTracker();
+else if(id==='prayer')renderPrayer();
+else if(id==='universe')renderUniverse();
+else if(id==='journal')renderJournal();
+else if(id==='boost')renderBoost();
+else if(id==='crochet'||id==='dua')renderNotes();
+else if(id==='ledger')renderLedger();
+}
+
+function changeMonth(v){
+currentMonth=Number(v);
+if(currentSection==='prayer')renderPrayer();
+else if(currentSection==='universe')renderUniverse();
+else if(currentSection==='ledger')renderLedger();
+else renderTracker();
+}
+
+function statusButton(k){
+let v=store[k]||0;
+return `<button class="cell ${v===1?'done':v===2?'miss':''}" onclick="cycle('${k}')">${v===1?'✓':v===2?'×':''}</button>`;
+}
+
+function cycle(k){
+store[k]=((store[k]||0)+1)%3;
+save();
+
+if(currentSection==='prayer')renderPrayer();
+else if(currentSection==='universe')renderUniverse();
+else renderTracker();
+}
+
+function renderTracker(){
+let title=sections.find(s=>s[0]===currentSection)[2];
+let list=tasks[currentSection];
+
+let rows=Array.from({length:days(currentMonth)},(_,i)=>`
+<tr>
+<td>${i+1}</td>
+${list.map((t,j)=>`<td>${statusButton(key(currentSection,currentMonth,i+1,j))}</td>`).join('')}
+</tr>`).join('');
+
+shell(title,'Tap a box to cycle: blank → completed → not done → blank.',`
+<div class="monthrow">${monthSelect()}</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Date</th>${list.map(t=>`<th>${t}</th>`).join('')}</tr></thead>
+<tbody>${rows}</tbody>
+</table>
+</div>
+<p class="hint">Green ✓ Completed · Red × Not done · White No entry</p>`);
+}
+
+function renderPrayer(){
+let rows=Array.from({length:days(currentMonth)},(_,i)=>{
+let d=i+1;
+return `<tr>
+<td>${d}</td>
+${prayers.map((p,j)=>`<td>${statusButton(key('prayer',currentMonth,d,j))}</td>`).join('')}
+<td><button class="cell ${(store[key('fast',currentMonth,d,0)]||0)===1?'fast':''}" onclick="toggleFast(${d})">${(store[key('fast',currentMonth,d,0)]||0)===1?'☾':''}</button></td>
+</tr>`;
+}).join('');
+
+shell('Prayer & Fasting','Track each prayer separately. The purple moon marks a fasting day.',`
+<div class="monthrow">${monthSelect()}</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Date</th>${prayers.map(p=>`<th>${p}</th>`).join('')}<th>Fast</th></tr></thead>
+<tbody>${rows}</tbody>
+</table>
+</div>
+<p class="hint">Green ✓ Prayed · Red × Not prayed · White No entry · Purple ☾ Fasting</p>`);
+}
+
+function toggleFast(d){
+let k=key('fast',currentMonth,d,0);
+store[k]=store[k]===1?0:1;
+save();
+renderPrayer();
+}
+
+function renderUniverse(){
+let rows=Array.from({length:days(currentMonth)},(_,i)=>{
+let d=i+1;
+let k=key('period',currentMonth,d,0);
+let moods=store[key('moods',currentMonth,d,0)]||[];
+
+return `<tr>
+<td>${d}</td>
+<td><button class="cell ${store[k]?'fast':''}" onclick="togglePeriod(${d})">${store[k]?'●':''}</button></td>
+<td>${moods.map(x=>moodList.find(m=>m[0]===x)?.[1]||'').join(' ')||'—'}</td>
+<td><button class="back" onclick="editMood(${d})">Choose</button></td>
+</tr>`;
+}).join('');
+
+let counts=moodList.map(m=>({
+label:m[0],
+emoji:m[1],
+n:Array.from({length:days(currentMonth)},(_,i)=>
+store[key('moods',currentMonth,i+1,0)]||[]
+).filter(a=>a.includes(m[0])).length
+}));
+
+shell('The Hidden Universe','A little world within me. ☾ ✦',`
+<div class="monthrow">${monthSelect()}</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Date</th><th>Period</th><th>Moods</th><th>Update</th></tr></thead>
+<tbody>${rows}</tbody>
+</table>
+</div>
+<p class="hint">Tap the dot to mark or unmark a period day. You can select more than one mood for a day.</p>
+<h3 style="color:var(--green);font-size:15px">Monthly Mood Summary</h3>
+<div class="moods">
+${counts.map(c=>`<span class="mood">${c.emoji} ${c.label}: ${c.n}</span>`).join('')}
+</div>
+<div id="moodEditor"></div>`);
+}
+
+function togglePeriod(d){
+let k=key('period',currentMonth,d,0);
+store[k]=store[k]?0:1;
+save();
+renderUniverse();
+}
+
+function editMood(d){
+let k=key('moods',currentMonth,d,0);
+selectedMoods=[...(store[k]||[])];
+
+document.getElementById('moodEditor').innerHTML=`
+<div class="noteform">
+<b style="font-size:13px">Moods for ${months[currentMonth]} ${d}</b>
+<div class="moods" style="margin:10px 0">
+${moodList.map(m=>`
+<button id="mood-${m[0]}" class="mood ${selectedMoods.includes(m[0])?'selected':''}" onclick="pickMood('${m[0]}')">${m[1]} ${m[0]}</button>
+`).join('')}
+</div>
+<button class="btn" onclick="saveMood(${d})">Save moods</button>
+</div>`;
+}
+
+function pickMood(m){
+selectedMoods=selectedMoods.includes(m)
+?selectedMoods.filter(x=>x!==m)
+:[...selectedMoods,m];
+
+document.querySelectorAll('#moodEditor .mood').forEach(b=>
+b.classList.toggle('selected',selectedMoods.some(x=>b.textContent.includes(x)))
+);
+}
+
+function saveMood(d){
+store[key('moods',currentMonth,d,0)]=selectedMoods;
+save();
+renderUniverse();
+}
+
+function renderJournal(){
+shell('Daily Journal','A quiet place to collect thoughts, moments and memories.',`
+<button class="btn" onclick="newJournal()">＋ New Entry</button>
+<div id="journalForm"></div>
+<div style="margin-top:14px">
+${journal.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(j=>`
+<div class="entry">
+<strong>${esc(j.title||'Untitled')}</strong><br>
+<small>${esc(j.date)}</small>
+<p>${esc(j.body)}</p>
+<div class="actions">
+<button class="back" onclick="editJournalEntry('${j.id}')">Edit</button>
+<button class="back danger" onclick="deleteJournal('${j.id}')">Delete</button>
+</div>
+</div>`).join('')||'<p class="hint">Your saved entries will appear here.</p>'}
+</div>`);
+}
+
+function newJournal(){
+editJournal=null;
+document.getElementById('journalForm').innerHTML=`
+<div class="noteform">
+<label class="field">Date<input id="jdate" type="date" value="${YEAR}-01-01"></label>
+<label class="field">Title<input id="jtitle" placeholder="A title for today"></label>
+<label class="field">Your thoughts<textarea id="jbody" placeholder="Write a little..."></textarea></label>
+<button class="btn" onclick="saveJournal()">Save entry</button>
+</div>`;
+}
+
+function editJournalEntry(id){
+let j=journal.find(x=>x.id===id);
+if(!j)return;
+newJournal();
+editJournal=id;
+document.getElementById('jdate').value=j.date;
+document.getElementById('jtitle').value=j.title;
+document.getElementById('jbody').value=j.body;
+}
+
+function saveJournal(){
+let date=document.getElementById('jdate').value;
+let title=document.getElementById('jtitle').value.trim();
+let body=document.getElementById('jbody').value.trim();
+
+if(!date||!body){
+alert('Please add a date and some writing.');
+return;
+}
+
+if(editJournal){
+let j=journal.find(x=>x.id===editJournal);
+Object.assign(j,{date,title,body});
+}else{
+journal.push({id:String(Date.now()),date,title,body});
+}
+save();
+renderJournal();
+}
+
+function deleteJournal(id){
+if(confirm('Delete this journal entry?')){
+journal=journal.filter(x=>x.id!==id);
+save();
+renderJournal();
+}
+}
+
+const affirm=[
+'I can begin again, one small step at a time.',
+'Rest is part of a balanced day.',
+'I do not have to do everything at once.',
+'Small progress still counts.',
+'I can learn at my own pace.'
+];
+
+const quotes=[
+'Little by little, a little becomes a lot.',
+'A calm mind makes room for better choices.',
+'Every new day is another chance to begin.'
+];
+
+function renderBoost(){
+shell('Little Boost','Small reminders, brighter days.',`
+<div class="entry">
+<strong>Daily Affirmation</strong>
+<p id="affirm">${affirm[0]}</p>
+<button class="back" onclick="randomText('affirm',affirm)">Another reminder</button>
+</div>
+<div class="entry">
+<strong>Motivational Quote</strong>
+<p id="quote">${quotes[0]}</p>
+<button class="back" onclick="randomText('quote',quotes)">Inspire me</button>
+</div>
+<div class="noteform">
+<h3 style="font-size:15px;color:var(--green)">My Achievements & Small Wins</h3>
+<div class="field"><input id="winInput" placeholder="Something I did today..."></div>
+<button class="btn" onclick="addWin()">Save a small win</button>
+<div id="winsList">
+${wins.map((w,i)=>`<div class="entry">${esc(w)} <button class="back danger" onclick="removeWin(${i})">×</button></div>`).join('')}
+</div>
+</div>
+<div class="noteform">
+<label class="field">When I Feel Low<textarea id="lowInput" placeholder="What is on my mind?">${esc(low)}</textarea></label>
+<button class="btn" onclick="low=document.getElementById('lowInput').value;save();alert('Saved.')">Save note</button>
+</div>
+<div class="noteform">
+<label class="field">My Dreams & Goals<textarea id="dreamInput" placeholder="A dream I want to work towards...">${esc(dream)}</textarea></label>
+<button class="btn" onclick="dream=document.getElementById('dreamInput').value;save();alert('Saved.')">Save goals</button>
+</div>`);
+}
+
+function randomText(id,a){
+document.getElementById(id).textContent=a[Math.floor(Math.random()*a.length)];
+}
+
+function addWin(){
+let v=document.getElementById('winInput').value.trim();
+if(v){
+wins.unshift(v);
+save();
+renderBoost();
+}
+}
+
+function removeWin(i){
+wins.splice(i,1);
+save();
+renderBoost();
+}
+
+function renderNotes(){
+let isDua=currentSection==='dua';
+let type=isDua?'dua':'crochet';
+let title=isDua?'দোয়া ও হাদিস শিক্ষা':'Crochet Corner 🧶';
+let list=extra.notes.filter(n=>n.type===type).slice().reverse();
+
+shell(title,isDua?'নিজের শেখা দোয়া ও হাদিসের নোট লিখে রাখো.':'Ideas, learning progress, ongoing and completed projects.',`
+<button class="btn" onclick="newNote()">＋ New Note</button>
+<div id="noteForm"></div>
+<div style="margin-top:14px">
+${list.map(n=>`
+<div class="entry">
+<strong>${esc(n.title)}</strong><br>
+<small>${esc(n.category||'Note')}</small>
+<p>${esc(n.body)}</p>
+${n.source?`<small>Source: ${esc(n.source)}</small>`:''}
+<div class="actions">
+<button class="back" onclick="editNote('${n.id}')">Edit</button>
+<button class="back danger" onclick="deleteNote('${n.id}')">Delete</button>
+</div>
+</div>`).join('')||'<p class="hint">Your notes will appear here.</p>'}
+</div>`);
+}
+
+function newNote(){
+let isDua=currentSection==='dua';
+editId=null;
+
+document.getElementById('noteForm').innerHTML=`
+<div class="noteform">
+<label class="field">Category
+<select id="ncat">
+${(isDua?['My Dua','My Hadith','Learning Notes']:['My Crochet Ideas','Learning Progress','Ongoing Project','Completed Project','Design Notes']).map(x=>`<option>${x}</option>`).join('')}
+</select>
+</label>
+<label class="field">Title<input id="ntitle" placeholder="Give this note a title"></label>
+<label class="field">${isDua?'Arabic / Meaning / Explanation / My learning':'Description / Materials / Ideas'}<textarea id="nbody"></textarea></label>
+<label class="field">${isDua?'Source / Reference':'Extra details'}<input id="nsource"></label>
+<button class="btn" onclick="saveNote()">Save note</button>
+</div>`;
+}
+
+function editNote(id){
+let n=extra.notes.find(x=>x.id===id);
+if(!n)return;
+newNote();
+editId=id;
+document.getElementById('ncat').value=n.category;
+document.getElementById('ntitle').value=n.title;
+document.getElementById('nbody').value=n.body;
+document.getElementById('nsource').value=n.source||'';
+}
+
+function saveNote(){
+let n={
+id:editId||String(Date.now()),
+type:currentSection==='dua'?'dua':'crochet',
+category:document.getElementById('ncat').value,
+title:document.getElementById('ntitle').value.trim(),
+body:document.getElementById('nbody').value.trim(),
+source:document.getElementById('nsource').value.trim()
+};
+
+if(!n.title&&!n.body){
+alert('Please write a title or note.');
+return;
+}
+
+if(editId){
+let i=extra.notes.findIndex(x=>x.id===editId);
+extra.notes[i]=n;
+}else{
+extra.notes.push(n);
+}
+save();
+renderNotes();
+}
+
+function deleteNote(id){
+if(confirm('Delete this note?')){
+extra.notes=extra.notes.filter(n=>n.id!==id);
+save();
+renderNotes();
+}
+}
+
+function money(n){
+return '৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+}
+
+function renderLedger(){
+let list=extra.ledger.filter(x=>{
+let d=new Date(x.date+'T00:00:00');
+return d.getFullYear()===YEAR&&d.getMonth()===currentMonth;
+}).sort((a,b)=>b.date.localeCompare(a.date));
+
+let income=list.filter(x=>x.kind==='income').reduce((s,x)=>s+Number(x.amount),0);
+let expense=list.filter(x=>x.kind==='expense').reduce((s,x)=>s+Number(x.amount),0);
+
+shell('Little Ledger','Mindful spending, meaningful saving.',`
+<div class="monthrow">${monthSelect()}</div>
+<div class="summary">
+<div class="stat"><small>Income</small><b>${money(income)}</b></div>
+<div class="stat"><small>Expenses</small><b>${money(expense)}</b></div>
+<div class="stat"><small>Balance</small><b>${money(income-expense)}</b></div>
+</div>
+<button class="btn" onclick="newLedger()">＋ Add Record</button>
+<div id="ledgerForm"></div>
+<h3 style="font-size:15px;color:var(--green);margin-top:18px">${months[currentMonth]} Records</h3>
+${list.map(x=>`
+<div class="entry">
+<strong>${esc(x.description||x.category)}</strong><br>
+<small>${esc(x.date)} · ${esc(x.category)} · ${x.kind==='income'?'Income':'Expense'}</small>
+<p style="margin-bottom:0;color:${x.kind==='income'?'#287342':'#b33e43'}">${x.kind==='income'?'+':'−'}${money(x.amount)}</p>
+<div class="actions">
+<button class="back" onclick="editLedger('${x.id}')">Edit</button>
+<button class="back danger" onclick="deleteLedger('${x.id}')">Delete</button>
+</div>
+</div>`).join('')||'<p class="hint">No records for this month yet.</p>'}`);
+}
+
+function newLedger(){
+editId=null;
+let date=`${YEAR}-${String(currentMonth+1).padStart(2,'0')}-01`;
+
+document.getElementById('ledgerForm').innerHTML=`
+<div class="noteform">
+<label class="field">Date<input id="ldate" type="date" value="${date}"></label>
+<label class="field">Type
+<select id="lkind">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+</label>
+<label class="field">Category<input id="lcat" placeholder="e.g. Tuition, groceries"></label>
+<label class="field">Description<input id="ldesc" placeholder="Optional details"></label>
+<label class="field">Amount (৳)<input id="lamount" type="number" min="0" step="0.01" placeholder="0"></label>
+<button class="btn" onclick="saveLedger()">Save record</button>
+</div>`;
+}
+
+function editLedger(id){
+let x=extra.ledger.find(a=>a.id===id);
+if(!x)return;
+
+newLedger();
+editId=id;
+document.getElementById('ldate').value=x.date;
+document.getElementById('lkind').value=x.kind;
+document.getElementById('lcat').value=x.category;
+document.getElementById('ldesc').value=x.description;
+document.getElementById('lamount').value=x.amount;
+}
+
+function saveLedger(){
+let date=document.getElementById('ldate').value;
+let amount=Number(document.getElementById('lamount').value);
+
+if(!date||!Number.isFinite(amount)||amount<=0){
+alert('Please enter a date and a valid amount.');
+return;
+}
+
+let x={
+id:editId||String(Date.now()),
+date,
+kind:document.getElementById('lkind').value,
+category:document.getElementById('lcat').value.trim()||'Other',
+description:document.getElementById('ldesc').value.trim(),
+amount
+};
+
+if(editId){
+let i=extra.ledger.findIndex(a=>a.id===editId);
+extra.ledger[i]=x;
+}else{
+extra.ledger.push(x);
+}
+
+currentMonth=new Date(date+'T00:00:00').getMonth();
+save();
+renderLedger();
+}
+
+function deleteLedger(id){
+if(confirm('Delete this record?')){
+extra.ledger=extra.ledger.filter(x=>x.id!==id);
+save();
+renderLedger();
+}
+}
+
+home();
+</script>
+</body>
+</html>
